@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GestMat — Gestion du matériel OFPPT</title>
+  <meta name="theme-color" content="#1f4d3a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Écran de connexion -->
+  <main id="login" class="login" hidden>
+    <section class="login-gauche">
+      <div class="marque"><span class="marque-logo">GM</span><span>GestMat</span></div>
+      <h1>Le cahier d'inventaire de l'établissement, enfin au propre.</h1>
+      <p>Matériel, réparations, salles informatiques et imprimés pour l'administration : tout est consigné au même endroit, au nom de celui qui l'a utilisé.</p>
+      <ul class="points">
+        <li>Qui a utilisé quel poste, et à quelle heure</li>
+        <li>Chaises, tables, PC : chaque objet a son numéro</li>
+        <li>Documents A4 prêts à imprimer et à signer</li>
+      </ul>
+      <p class="pied-login">OFPPT · Développement Digital · Module M202</p>
+    </section>
+    <section class="login-droite">
+      <form id="form-login" autocomplete="off">
+        <h2>Connexion</h2>
+        <label>Identifiant<input name="login" required autofocus></label>
+        <label>Mot de passe<input name="mdp" type="password" required></label>
+        <p id="login-erreur" class="erreur-texte" hidden></p>
+        <button class="btn grand">Se connecter</button>
+      </form>
+      <div class="demo-comptes">
+        <p>Comptes de démonstration (cliquer pour remplir)</p>
+        <button type="button" data-demo="admin|admin123"><b>admin</b> Administrateur</button>
+        <button type="button" data-demo="resp|resp123"><b>resp</b> Responsable / magasinier</button>
+        <button type="button" data-demo="formateur|form123"><b>formateur</b> Formateur</button>
+        <button type="button" data-demo="stagiaire|stag123"><b>stagiaire</b> Stagiaire</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Application -->
+  <div id="app" class="app no-print-fond" hidden>
+    <aside class="menu no-print">
+      <div class="menu-tete">
+        <div class="marque"><span class="marque-logo">GM</span><span>GestMat</span></div>
+        <button class="menu-bouton" data-act="basculerMenu" aria-label="Menu"></button>
+      </div>
+      <nav id="nav"></nav>
+      <div class="menu-pied" id="menu-user"></div>
+    </aside>
+    <main id="contenu" class="contenu"></main>
+  </div>
+
+  <dialog id="modal" class="modal no-print">
+    <div class="m-barre"><h2 class="m-titre"></h2><button class="m-fermer" data-act="fermer" aria-label="Fermer">&times;</button></div>
+    <div class="m-corps"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/vues.js"></script>
+  <script src="js/imprimes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
